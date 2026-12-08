@@ -1,0 +1,190 @@
+{
+  "id": "credit-limit",
+  "input": "Send 36 boxes of Maggi Masala 70g box of 12.",
+  "expected": "held",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "skus": true,
+    "quantities": true
+  },
+  "passed": true,
+  "ms": 5364,
+  "order": {
+    "id": "0074d23f-1331-4c31-aa82-aae95267edd9",
+    "createdAt": "2026-12-08T07:15:11.709Z",
+    "updatedAt": "2026-12-08T07:15:11.709Z",
+    "parentId": null,
+    "customerId": "C001",
+    "customerName": "Sharma Kirana",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Send 36 boxes of Maggi Masala 70g box of 12.",
+    "deliveryDate": null,
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Maggi Masala 70g box of 12",
+        "quantity": 36,
+        "unit": "box",
+        "evidence": "36 boxes of Maggi Masala 70g box of 12",
+        "sku": "MAG-70-12",
+        "name": "Maggi Masala 70g · box of 12",
+        "match": {
+          "accepted": true,
+          "similarity": 0.8367,
+          "margin": 0.0444,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Source product identity and exact pack size agree with the SIE catalogue match.",
+          "candidates": [
+            {
+              "sku": "MAG-70-12",
+              "name": "Maggi Masala 70g · box of 12",
+              "similarity": 0.8367
+            },
+            {
+              "sku": "MAG-140-12",
+              "name": "Maggi Masala 140g · box of 12",
+              "similarity": 0.7923
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 36,
+                "unit": "box",
+                "quote": "36 boxes"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 36,
+        "fulfilledQuantity": 36,
+        "backorderQuantity": 0,
+        "unitPricePaise": 14400,
+        "lineTotalPaise": 518400
+      }
+    ],
+    "status": "held",
+    "totalPaise": 518400,
+    "reasons": [
+      {
+        "rule": "CREDIT_LIMIT",
+        "severity": "block",
+        "detail": "Outstanding plus this draft exceeds the credit limit by ₹1634.00."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C001",
+      "name": "Sharma Kirana",
+      "city": "Pune",
+      "language": "hi",
+      "creditLimitPaise": 500000,
+      "outstandingPaise": 145000,
+      "overdueDays": 0,
+      "history": "18 previous orders; pays within 14 days. Maggi usually means 70g box of 12, but confirm missing pack sizes."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Your order is on hold. This draft would exceed your credit limit. Please contact your distributor. No order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:15:12.071Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 3803,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 410,
+          "completion_tokens": 61,
+          "total_tokens": 471,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "credits_charged": 22,
+          "credits_charged_decimal": "22.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 1197,
+        "ok": true,
+        "usage": {
+          "input_tokens": 230,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 362,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 427,
+          "completion_tokens": 13,
+          "total_tokens": 440,
+          "prompt_tokens_details": {
+            "cached_tokens": 290
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 5362
+  }
+}

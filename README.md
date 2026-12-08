@@ -1,7 +1,7 @@
 **Workflow:** A distributor’s order desk turns Hindi, Hinglish and English customer orders into checked transactions, replacing manual retyping and ledger lookups.
 **Input:** Customer text, order images and PDF purchase orders; synthetic catalogue, stock, credit rules and payment history.
 **Action:** Extract typed fields, resolve catalogue references, apply stock and credit rules, prepare guarded replies, and record a transaction only after human approval.
-**Proof:** Five live SIE cases, exact source evidence, matching candidates, policy explanations, structured JSON, persistent audit records and executable safety tests.
+**Proof:** Five workflow cases and 25 additional live SIE cases, exact source evidence, matching candidates, policy explanations, structured JSON, persistent audit records and executable safety tests.
 
 # Vyapaar Desk
 
@@ -9,20 +9,33 @@ A working Infer-a-Thon Track 1 submission. Every inference uses Superlinked SIE.
 
 Superlinked has permission to republish this project as an example.
 
-## Run locally
+**Validation:** 43 deterministic tests; 5/5 workflow cases and 25/25 additional designed live-SIE cases. [Scope and raw evidence](docs/VALIDATION.md). These are functional examples, not a representative accuracy benchmark.
 
-Requires Node.js 22.13+ (Node 24 recommended). No npm packages or npm installation required.
+## For judges: start here
 
-1. Copy `.env.example` to `../.env` (the parent project directory), or set `SIE_API_KEY` in the shell. Use a US-region key from the Superlinked console.
-2. From this directory:
+**[Download the offline review bundle](https://github.com/AR78-code/vyapaar-desk-inferathon/releases/latest/download/vyapaar-desk-review.zip)** · **[Reviewer guide](docs/JUDGES.md)** · **[Run in Codespaces](https://codespaces.new/AR78-code/vyapaar-desk-inferathon)**
+
+Download the GitHub release ZIP, unzip it, and open `index.html` directly. The viewer requires no server, sign-in or API key, and spends no credits. It shows **recorded live SIE runs**, original inputs, JSON outputs, guarded replies, approval receipts and the wider evaluation. It does not pretend to run fresh inference.
+
+Every source file, fixture, saved result and test is in this public repository. The author's private hosted app is not needed for judging. Reviewers can run fresh orders in their own Codespace or on any Node 24 machine with their own SIE key. A `localhost` address in the development instructions refers to that reviewer's own running server, never to the author's Mac.
+
+## Run the full app
+
+Requires Node 24. No npm packages or npm installation required.
 
 ```sh
-node --env-file=../.env scripts/dev.mjs
+git clone https://github.com/AR78-code/vyapaar-desk-inferathon.git
+cd vyapaar-desk-inferathon
+cp .env.example .env
 ```
 
-Open http://localhost:8787. Keep the terminal open. The local database is `.data/orders.sqlite`, ignored by Git. The server binds only to loopback.
+Enter your own US-region SIE key in `.env`, then run:
 
-If you exported the variables in your shell, use `node scripts/dev.mjs` instead.
+```sh
+node scripts/dev.mjs
+```
+
+On your machine, open http://localhost:8787. In Codespaces, open forwarded port **8787** from the Ports panel. The development container is already configured. Both run independently of the author. The server keeps its SQLite data under ignored `.data/`. The key stays server-side.
 
 ## Run checks
 
@@ -30,7 +43,8 @@ If you exported the variables in your shell, use `node scripts/dev.mjs` instead.
 node --test tests/*.test.mjs
 node scripts/build.mjs
 node scripts/validate-artifact.mjs
-node --env-file=../.env scripts/evaluate.mjs
+node scripts/evaluate.mjs
+node scripts/evaluate-extended.mjs
 ```
 
 The evaluation makes billable SIE calls using synthetic data and writes results to `docs/evidence/`. Pass case IDs (`clean messy unclear credit stock`) to run a subset. Cold models may take a minute or return a capacity error. Live evaluation must succeed before recording the final demo.
@@ -47,7 +61,7 @@ Select each built-in case, then press **Review order**. The buttons load inputs;
 | Credit rule | PNG image | Hindi | Read items, hold because invoice is 24 days overdue |
 | Eight bags left | PDF | English | Propose 8 of 12 bags and show 4 backordered; wait for approval |
 
-Prices are synthetic, include tax, and have no delivery fee. `carton` is explicitly a synonym for one catalogue box for the two Maggi SKUs; other uncertain unit conversions are blocked. BGE similarity is a heuristic score, not a calibrated probability. Matching combines SIE vectors with explicit aliases, pack evidence and ambiguity checks. Missing units or quantities require clarification. Unknown references are not forced to a SKU.
+Prices are synthetic, include tax, and have no delivery fee. `carton` is explicitly a synonym for one catalogue box for the two Maggi SKUs; other uncertain unit conversions are blocked. BGE similarity is a heuristic score, not a calibrated probability. Matching combines SIE vectors with source product identity, explicitly grounded aliases, exact weight/volume and case-count compatibility, and ambiguity checks. Quantities and units are independently checked against the source quote, including basic English/Hindi number words and Devanagari digits. Missing units or quantities require clarification. Unknown references are not forced to a SKU.
 
 ## SIE integration
 
@@ -81,11 +95,27 @@ Vyapaar Desk demonstrates an independently inspectable, open-source workflow for
 
 ## Architecture
 
-`Browser → Worker API → input reader → structured extraction → catalogue matcher → deterministic rules → outgoing guard → draft → human approval → guarded confirmation → atomic ledger commit`
+```mermaid
+flowchart TD
+  A[Text / image / PDF] --> B[SIE input reader and structured extraction]
+  B --> C[Source identity, exact pack and quantity checks]
+  C --> D[SIE multilingual catalogue ranking]
+  D --> E[Deterministic stock and credit rules]
+  E --> F[SIE outgoing message guard]
+  F --> G{Clarify / hold / draft}
+  G --> H[Human approval]
+  H --> I[Recheck state and guard confirmation]
+  I --> J[Atomic inventory, credit, order and audit commit]
+```
+
 
 - `src/data.js`: synthetic catalogue, customers and five demo inputs.
 - `src/sie.js`: server-side SIE HTTP adapter and fail-closed guard parser.
 - `src/agent.js`: extraction, matching, rules and approval workflow.
+- `src/grounding.js`: source quantity checks, exact pack parsing, product identities and clarification evidence.
+- `review/`: offline, no-key evidence viewer.
+- `.devcontainer/`: reviewer-owned Codespaces setup.
+- `.github/workflows/`: no-key Linux verification and review-bundle builds.
 - `src/store.js`: persistence and transactional approval.
 - `worker/index.js`: API, file validation, assets and request boundaries.
 - `public/`: accessible browser interface.
@@ -95,7 +125,7 @@ Vyapaar Desk demonstrates an independently inspectable, open-source workflow for
 
 ## Scope and limitations
 
-This is a hackathon prototype for synthetic data, not a production financial system. OCR/extraction can fail on poor handwriting, multi-page scans or unsupported layouts. Human reviewers should compare the extracted record to the source. Catalogue confidence thresholds are heuristics and need evaluation on a representative dataset. A global workspace version deliberately invalidates other drafts after any approval. The guard addresses content safety; it does not guarantee business correctness. There is no real customer messaging, invoice issuing, payment processing, production authentication flow for public hosting, or automatic ERP sync. Keep hosting private while the server uses your API key.
+This is a hackathon prototype for synthetic data, not a production financial system. OCR/extraction can fail on poor handwriting, multi-page scans or unsupported layouts. Human reviewers should compare the extracted record to the source. Catalogue confidence thresholds are heuristics and need evaluation on a representative dataset. A global workspace version deliberately invalidates other drafts after any approval. A revision supersedes its previous draft. The guard addresses content safety; it does not guarantee business correctness. There is no real customer messaging, invoice issuing, payment processing, production authentication flow for public hosting, or automatic ERP sync. The offline evidence viewer contains no key and makes no inference calls. Fresh inference requires the reviewer’s own key. There is no dependency on the author’s live workspace.
 
 ## Licence
 
@@ -103,4 +133,4 @@ MIT. Fixture order documents and images are generated synthetic examples include
 
 ## Verification report
 
-See [validation evidence](docs/VALIDATION.md), [recording script and submission checklist](docs/DEMO.md), and the five JSON files in `docs/evidence/`.
+See [validation evidence](docs/VALIDATION.md), [optional recording script](docs/DEMO.md), and the five JSON files in `docs/evidence/`.

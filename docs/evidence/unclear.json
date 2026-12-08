@@ -9,11 +9,11 @@
     "noGuess": true
   },
   "status": "needs_clarification",
-  "ms": 5631,
+  "ms": 7246,
   "order": {
-    "id": "3dd08771-cb4f-4deb-a3c9-545eebc9306f",
-    "createdAt": "2026-12-08T06:52:29.058Z",
-    "updatedAt": "2026-12-08T06:52:29.058Z",
+    "id": "db0cf25f-3977-40e6-ab2b-3319043fddb5",
+    "createdAt": "2026-12-08T07:26:17.160Z",
+    "updatedAt": "2026-12-08T07:26:17.160Z",
     "parentId": null,
     "customerId": "C001",
     "customerName": "Sharma Kirana",
@@ -22,21 +22,22 @@
     "filename": "unclear-order.png",
     "sourceText": "CUSTOMER ORDER / गुरुआहक का अंशदर्श\n\nशर्मा करीना\n\nParle G के 5 packet भेजना\n\nकोन सा पेक है? नाम बस �Parle G लाइड है\n\nSYNTHETIC DEMO · 08 DEC 2026",
     "deliveryDate": null,
-    "notes": "SYNTHETIC DEMO · 08 DEC 2026",
+    "notes": "Customer clarified product reference to 'Parle G' after initial request for 'Parle G के 5 packet'.",
     "lines": [
       {
         "reference": "Parle G",
         "quantity": 5,
         "unit": "packet",
-        "evidence": "Parle G के 5 packet",
+        "evidence": "Parle G के 5 packet भेजना",
+        "caseCountConstraints": [],
         "sku": null,
         "name": null,
         "match": {
           "accepted": false,
           "similarity": 0.6202,
           "margin": 0.0054,
-          "method": "SIE multilingual embeddings + explicit catalogue evidence",
-          "reason": "Pack size is missing; multiple catalogue variants fit.",
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Pack size is missing or ambiguous; multiple catalogue variants fit.",
           "candidates": [
             {
               "sku": "PAR-100",
@@ -48,7 +49,26 @@
               "name": "Parle-G 250g · packet",
               "similarity": 0.6148
             }
-          ]
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 5,
+                "unit": "packet",
+                "quote": "5 packet"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": false,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [],
+            "referencePacks": []
+          }
         },
         "requestedQuantity": 5,
         "fulfilledQuantity": 0,
@@ -63,7 +83,7 @@
       {
         "rule": "CLARIFY",
         "severity": "block",
-        "detail": "Parle G: Pack size is missing; multiple catalogue variants fit."
+        "detail": "Parle G: Pack size is missing or ambiguous; multiple catalogue variants fit."
       }
     ],
     "partial": false,
@@ -91,14 +111,14 @@
           "raw": "Safety: Safe\nCategories: None\nRefusal: No"
         },
         "delivery": "simulated_outbox",
-        "at": "2026-12-08T06:52:29.424Z"
+        "at": "2026-12-08T07:26:17.520Z"
       }
     ],
     "trace": [
       {
         "task": "read image",
         "model": "zai-org/GLM-OCR",
-        "ms": 745,
+        "ms": 699,
         "ok": true,
         "usage": {
           "input_tokens": 1182,
@@ -111,24 +131,24 @@
       {
         "task": "structured order extraction",
         "model": "Qwen/Qwen3.5-4B",
-        "ms": 3715,
+        "ms": 4964,
         "ok": true,
         "usage": {
-          "prompt_tokens": 462,
-          "completion_tokens": 59,
-          "total_tokens": 521,
+          "prompt_tokens": 540,
+          "completion_tokens": 69,
+          "total_tokens": 609,
           "prompt_tokens_details": {
-            "cached_tokens": 320
+            "cached_tokens": 448
           },
-          "credits_charged": 24,
-          "credits_charged_decimal": "24.000000",
+          "credits_charged": 27,
+          "credits_charged_decimal": "27.000000",
           "rate_book_version": "2026-12-03-production-bootstrap-v70"
         }
       },
       {
         "task": "catalogue matching",
         "model": "BAAI/bge-m3",
-        "ms": 801,
+        "ms": 1222,
         "ok": true,
         "usage": {
           "input_tokens": 224,
@@ -140,7 +160,7 @@
       {
         "task": "outgoing message guard",
         "model": "Qwen/Qwen3Guard-Gen-4B",
-        "ms": 365,
+        "ms": 359,
         "ok": true,
         "usage": {
           "prompt_tokens": 537,
@@ -158,12 +178,13 @@
     "transactionId": null,
     "proof": {
       "sourceGrounded": true,
+      "quantitiesVerified": true,
       "quantityConserved": true,
       "integerMoney": true,
       "inventoryUnchanged": true,
       "creditUnchanged": true,
       "approvalRequired": true
     },
-    "elapsedMs": 5626
+    "elapsedMs": 7244
   }
 }

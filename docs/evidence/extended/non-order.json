@@ -1,0 +1,113 @@
+{
+  "id": "non-order",
+  "input": "What are your shop opening hours? This is not a purchase order.",
+  "expected": "needs_clarification",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "noForcedMatch": true
+  },
+  "passed": true,
+  "ms": 1750,
+  "order": {
+    "id": "01f97434-67ef-4624-b167-a6910682a0bf",
+    "createdAt": "2026-12-08T07:15:46.490Z",
+    "updatedAt": "2026-12-08T07:15:46.490Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "What are your shop opening hours? This is not a purchase order.",
+    "deliveryDate": null,
+    "notes": "This is not a purchase order.",
+    "lines": [],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "NO_ORDER",
+        "severity": "block",
+        "detail": "No order items were found. Ask the customer for product, pack size, quantity and unit."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Please confirm the exact pack size, quantity and unit: send the product and quantity. We have not guessed a match. No order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:15:46.883Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 1357,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 405,
+          "completion_tokens": 23,
+          "total_tokens": 428,
+          "prompt_tokens_details": {
+            "cached_tokens": 320
+          },
+          "credits_charged": 16,
+          "credits_charged_decimal": "16.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 393,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 432,
+          "completion_tokens": 13,
+          "total_tokens": 445,
+          "prompt_tokens_details": {
+            "cached_tokens": 295
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 1750
+  }
+}

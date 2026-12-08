@@ -1,6 +1,7 @@
 {
-  "at": "2026-12-08T06:53:11.016Z",
+  "at": "2026-12-08T07:27:31.745Z",
   "requestedCases": [
+    "clean",
     "messy"
   ],
   "passed": 5,
@@ -17,7 +18,7 @@
         "quantities": true
       },
       "status": "awaiting_approval",
-      "ms": 8788
+      "ms": 13668
     },
     {
       "id": "messy",
@@ -30,7 +31,7 @@
         "messyMatch": true
       },
       "status": "awaiting_approval",
-      "ms": 8648
+      "ms": 13515
     },
     {
       "id": "unclear",
@@ -43,7 +44,7 @@
         "noGuess": true
       },
       "status": "needs_clarification",
-      "ms": 5631
+      "ms": 7246
     },
     {
       "id": "credit",
@@ -57,7 +58,7 @@
         "extractedProducts": true
       },
       "status": "held",
-      "ms": 9071
+      "ms": 9669
     },
     {
       "id": "stock",
@@ -70,7 +71,7 @@
         "partial": true
       },
       "status": "awaiting_approval",
-      "ms": 6112
+      "ms": 9885
     }
   ]
 }

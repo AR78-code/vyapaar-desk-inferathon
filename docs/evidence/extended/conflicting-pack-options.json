@@ -1,0 +1,177 @@
+{
+  "id": "conflicting-pack-options",
+  "input": "Send 5 packets of Parle G, either 100g or 250g, I am not sure which.",
+  "expected": "needs_clarification",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "noForcedMatch": true
+  },
+  "passed": true,
+  "ms": 4328,
+  "order": {
+    "id": "ec07eeeb-1454-49fe-9d54-64e0dffe60dc",
+    "createdAt": "2026-12-08T07:15:56.577Z",
+    "updatedAt": "2026-12-08T07:15:56.577Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Send 5 packets of Parle G, either 100g or 250g, I am not sure which.",
+    "deliveryDate": null,
+    "notes": "either 100g or 250g",
+    "lines": [
+      {
+        "reference": "Parle G",
+        "quantity": 5,
+        "unit": "packets",
+        "evidence": "5 packets of Parle G",
+        "sku": null,
+        "name": null,
+        "match": {
+          "accepted": false,
+          "similarity": 0.6202,
+          "margin": 0.0054,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Pack size is missing or ambiguous; multiple catalogue variants fit.",
+          "candidates": [
+            {
+              "sku": "PAR-100",
+              "name": "Parle-G 100g · packet",
+              "similarity": 0.6202
+            },
+            {
+              "sku": "PAR-250",
+              "name": "Parle-G 250g · packet",
+              "similarity": 0.6148
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 5,
+                "unit": "packet",
+                "quote": "5 packets"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": false,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [],
+            "referencePacks": []
+          }
+        },
+        "requestedQuantity": 5,
+        "fulfilledQuantity": 0,
+        "backorderQuantity": 0,
+        "unitPricePaise": 0,
+        "lineTotalPaise": 0
+      }
+    ],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "CLARIFY",
+        "severity": "block",
+        "detail": "Parle G: Pack size is missing or ambiguous; multiple catalogue variants fit."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Please confirm the exact pack size, quantity and unit: Parle G (Parle-G 100g · packet / Parle-G 250g · packet). We have not guessed a match. No order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:15:56.936Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 3247,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 419,
+          "completion_tokens": 54,
+          "total_tokens": 473,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "credits_charged": 22,
+          "credits_charged_decimal": "22.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 721,
+        "ok": true,
+        "usage": {
+          "input_tokens": 224,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 358,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 452,
+          "completion_tokens": 13,
+          "total_tokens": 465,
+          "prompt_tokens_details": {
+            "cached_tokens": 298
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 4326
+  }
+}

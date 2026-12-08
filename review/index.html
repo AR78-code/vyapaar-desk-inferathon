@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vyapaar Desk — evidence you can inspect</title>
+    <meta
+      name="description"
+      content="Offline, no-key review of a multilingual distributor order agent. Inspect source files, recorded live Superlinked results, source checks, approval receipts and evaluation evidence."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><span class="mark">व्</span
+        ><span>vyapaar <small>REVIEW DESK</small></span></a
+      >
+      <nav>
+        <a href="https://github.com/AR78-code/vyapaar-desk-inferathon"
+          >Source on GitHub</a
+        ><a
+          class="button"
+          href="https://codespaces.new/AR78-code/vyapaar-desk-inferathon"
+          >Run with your own SIE key</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">INFER-A-THON · AGENTIC BUSINESSES IN INDIA</div>
+        <h1>Messy orders.<br />Decisions you can check.</h1>
+        <p>
+          A distributor’s order desk that reads Hindi and English messages,
+          photos and PDFs, checks the catalogue and credit rules, and waits for
+          a person before committing money.
+        </p>
+        <div class="notice">
+          <span class="notice-icon">◈</span>
+          <div>
+            <strong
+              >Recorded live SIE evidence. No key or sign-in needed.</strong
+            ><br />This viewer makes no inference calls and spends no API
+            credits. The records below came from real SIE runs; they are not
+            live responses to new input.
+          </div>
+        </div>
+      </section>
+      <section class="metrics" aria-label="Validation summary">
+        <div>
+          <strong id="demo-score">…</strong><span>Required workflow cases</span>
+        </div>
+        <div>
+          <strong id="extended-score">…</strong
+          ><span>Additional adversarial cases</span>
+        </div>
+        <div>
+          <strong id="test-score">…</strong><span>Deterministic checks</span>
+        </div>
+        <div><strong>3 / 2</strong><span>Input formats / languages</span></div>
+      </section>
+      <div class="view-tabs" role="tablist" aria-label="Evidence sections">
+        <button role="tab" aria-selected="true" data-view="cases">
+          Explore five cases</button
+        ><button role="tab" aria-selected="false" data-view="transaction">
+          Approval & revision proof</button
+        ><button role="tab" aria-selected="false" data-view="evaluation">
+          Wider evaluation</button
+        ><button role="tab" aria-selected="false" data-view="architecture">
+          How it works
+        </button>
+      </div>
+      <section id="cases-view" class="view">
+        <div class="case-layout">
+          <aside>
+            <h2>Everyday complexity</h2>
+            <p class="subtle">
+              Select an input. Follow the evidence through the decision.
+            </p>
+            <div id="case-list"></div>
+            <div class="aside-note">
+              All business identities, stock and prices are synthetic. WhatsApp
+              delivery is simulated.
+            </div>
+          </aside>
+          <article id="case-detail" class="card">
+            <p>Loading recorded evidence…</p>
+          </article>
+        </div>
+      </section>
+      <section id="transaction-view" class="view" hidden>
+        <div id="transaction-content"></div>
+      </section>
+      <section id="evaluation-view" class="view" hidden>
+        <div class="section-intro">
+          <h2>The examples are only the start.</h2>
+          <p>
+            Unknown products, incompatible packs, missing quantities, number
+            words and attempts to bypass credit rules. Every result and failure
+            is available for inspection. These are designed functional cases,
+            not a representative accuracy benchmark.
+          </p>
+        </div>
+        <div id="evaluation-content"></div>
+      </section>
+      <section id="architecture-view" class="view" hidden>
+        <div class="architecture-grid">
+          <article class="card padded">
+            <div class="eyebrow">THE WORKFLOW</div>
+            <h2>Models read. Rules constrain. People approve.</h2>
+            <ol class="pipeline">
+              <li>
+                <strong>Read the source</strong
+                ><span
+                  >GLM-OCR reads images; Docling reads PDFs. Plain text stays
+                  intact.</span
+                >
+              </li>
+              <li>
+                <strong>Extract typed fields</strong
+                ><span
+                  >Qwen3.5-4B returns schema-constrained references, quantities,
+                  units, dates and exact source quotes.</span
+                >
+              </li>
+              <li>
+                <strong>Verify identity, size and quantity</strong
+                ><span
+                  >BGE-M3 ranks candidates. Explicit source identity and exact
+                  pack checks prevent similarity from authorizing substitutions.
+                  Quantity is independently parsed from the source quote.</span
+                >
+              </li>
+              <li>
+                <strong>Apply stock and credit rules</strong
+                ><span
+                  >Integer-paise totals, no over-allocation, overdue holds and
+                  credit limits are deterministic.</span
+                >
+              </li>
+              <li>
+                <strong>Guard the reply</strong
+                ><span
+                  >Qwen3Guard checks every outgoing draft and confirmation.
+                  Failed or uncertain moderation withholds delivery.</span
+                >
+              </li>
+              <li>
+                <strong>Commit only after human approval</strong
+                ><span
+                  >Recheck state, guard the confirmation, then atomically update
+                  stock, credit, order and audit. Revisions supersede older
+                  drafts.</span
+                >
+              </li>
+            </ol>
+          </article>
+          <div>
+            <article class="card padded">
+              <div class="eyebrow">REPRODUCE IT</div>
+              <h2>Your environment. Your key.</h2>
+              <p>
+                The public repository contains every source file, fixture, test
+                and saved result. Use Codespaces to run the full app without
+                installing anything on your computer, or clone it and use Node
+                24.
+              </p>
+              <a
+                class="button green-button"
+                href="https://codespaces.new/AR78-code/vyapaar-desk-inferathon"
+                >Open in Codespaces</a
+              >
+              <p class="subtle">
+                Fresh live inference requires your own SIE key and credits. The
+                author’s key is never shared. Offline tests and this viewer need
+                no key.
+              </p>
+            </article>
+            <article class="card padded limitations">
+              <div class="eyebrow">HONEST LIMITS</div>
+              <h2>What this does not prove</h2>
+              <p>
+                The included order images use printed text. Handwriting is not
+                benchmarked. Poor OCR can cause clarification or a failed
+                review. The small catalogue uses explicit product identities and
+                aliases, not a production catalogue resolver.
+              </p>
+              <p>
+                The dedicated guard checks content safety, not accounting
+                correctness. Live WhatsApp, payments and ERP integrations are
+                not implemented.
+              </p>
+              <p>
+                Closest comparable product:
+                <a href="https://bizom.com/whatsapp-ordering-bot/"
+                  >Bizom WhatsApp Ordering Bot</a
+                >. Our demonstrated focus is inspectable source evidence,
+                explicit abstention and auditable approval; we do not claim
+                production feature parity.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>Vyapaar Desk · MIT licensed · Built with Superlinked SIE</span
+        ><a
+          href="https://github.com/AR78-code/vyapaar-desk-inferathon/blob/main/docs/JUDGES.md"
+          >Reviewer guide & downloadable evidence</a
+        >
+      </footer>
+    </main>
+    <div id="error" role="alert" hidden></div>
+  </body>
+</html>

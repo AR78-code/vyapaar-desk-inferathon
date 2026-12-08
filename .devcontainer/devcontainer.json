@@ -1,0 +1,14 @@
+{
+  "name": "Vyapaar Desk — Node 24",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": {
+      "label": "Vyapaar Desk",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "node scripts/build.mjs && node --test tests/*.test.mjs",
+  "remoteEnv": { "HOST": "0.0.0.0" }
+}

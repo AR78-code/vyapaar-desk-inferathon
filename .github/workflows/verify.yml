@@ -1,0 +1,24 @@
+name: Verify source and evidence
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check safety and transaction behavior
+        run: node --test tests/*.test.mjs
+      - name: Verify saved live evidence
+        run: node scripts/replay-evidence.mjs
+      - name: Build and validate the app
+        run: node scripts/build.mjs && node scripts/validate-artifact.mjs
+      - name: Build offline review bundle
+        run: node scripts/build-review.mjs && node scripts/validate-review.mjs

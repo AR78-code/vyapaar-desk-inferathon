@@ -1,0 +1,178 @@
+{
+  "id": "quantity-missing",
+  "input": "Please send Aashirvaad Atta 5kg bags. I have not decided how many.",
+  "expected": "needs_clarification",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "noForcedMatch": true
+  },
+  "passed": true,
+  "ms": 4647,
+  "order": {
+    "id": "d0b2e59a-b248-4ed7-bf30-34040744eb2e",
+    "createdAt": "2026-12-08T07:14:52.578Z",
+    "updatedAt": "2026-12-08T07:14:52.578Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Please send Aashirvaad Atta 5kg bags. I have not decided how many.",
+    "deliveryDate": null,
+    "notes": "I have not decided how many.",
+    "lines": [
+      {
+        "reference": "Aashirvaad Atta 5kg bags",
+        "quantity": null,
+        "unit": null,
+        "evidence": "Aashirvaad Atta 5kg bags",
+        "sku": null,
+        "name": null,
+        "match": {
+          "accepted": false,
+          "similarity": 0.7697,
+          "margin": 0.3078,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Requested quantity is missing.",
+          "candidates": [
+            {
+              "sku": "ASH-5KG",
+              "name": "Aashirvaad Atta 5kg · bag",
+              "similarity": 0.7697
+            }
+          ],
+          "quantityProof": {
+            "verified": false,
+            "reason": "Requested quantity is missing.",
+            "observed": []
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 5000,
+                "dimension": "mass",
+                "quote": "5kg"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 5000,
+                "dimension": "mass",
+                "quote": "5kg"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": null,
+        "fulfilledQuantity": 0,
+        "backorderQuantity": 0,
+        "unitPricePaise": 0,
+        "lineTotalPaise": 0
+      }
+    ],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "CLARIFY",
+        "severity": "block",
+        "detail": "Aashirvaad Atta 5kg bags: Requested quantity is missing."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Please confirm the exact pack size, quantity and unit: Aashirvaad Atta 5kg bags (Aashirvaad Atta 5kg · bag). We have not guessed a match. No order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:14:52.943Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 3483,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 411,
+          "completion_tokens": 58,
+          "total_tokens": 469,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "credits_charged": 22,
+          "credits_charged_decimal": "22.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 798,
+        "ok": true,
+        "usage": {
+          "input_tokens": 230,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 365,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 451,
+          "completion_tokens": 13,
+          "total_tokens": 464,
+          "prompt_tokens_details": {
+            "cached_tokens": 305
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": false,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 4646
+  }
+}

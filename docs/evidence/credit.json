@@ -10,11 +10,11 @@
     "extractedProducts": true
   },
   "status": "held",
-  "ms": 9071,
+  "ms": 9669,
   "order": {
-    "id": "4c2d7bee-57bd-4bf5-927f-e938e7fe75f2",
-    "createdAt": "2026-12-08T06:52:38.138Z",
-    "updatedAt": "2026-12-08T06:52:38.138Z",
+    "id": "1b82f9f0-6492-4874-862e-63e14501b5d3",
+    "createdAt": "2026-12-08T07:26:26.779Z",
+    "updatedAt": "2026-12-08T07:26:26.779Z",
     "parentId": null,
     "customerId": "C003",
     "customerName": "Gupta General Store",
@@ -29,32 +29,54 @@
         "reference": "Aashirvaad Atta 5kg",
         "quantity": 2,
         "unit": "bag",
-        "evidence": "Aashirvaad Atta 5kg के 2 bag",
+        "evidence": "Aashirvaad Atta 5kg के 2 bag भेजना",
+        "caseCountConstraints": [],
         "sku": "ASH-5KG",
         "name": "Aashirvaad Atta 5kg · bag",
         "match": {
           "accepted": true,
           "similarity": 0.7793,
           "margin": 0.3328,
-          "method": "SIE multilingual embeddings + explicit catalogue evidence",
-          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Documented alias, source identity, pack compatibility and quantity verified.",
           "candidates": [
             {
               "sku": "ASH-5KG",
               "name": "Aashirvaad Atta 5kg · bag",
               "similarity": 0.7793
-            },
-            {
-              "sku": "TAT-1KG",
-              "name": "Tata Salt 1kg · packet",
-              "similarity": 0.4465
-            },
-            {
-              "sku": "SUR-1KG",
-              "name": "Surf Excel Easy Wash 1kg · packet",
-              "similarity": 0.4107
             }
-          ]
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 2,
+                "unit": "bag",
+                "quote": "2 bag"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 5000,
+                "dimension": "mass",
+                "quote": "5kg"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 5000,
+                "dimension": "mass",
+                "quote": "5kg"
+              }
+            ]
+          }
         },
         "requestedQuantity": 2,
         "fulfilledQuantity": 2,
@@ -66,32 +88,54 @@
         "reference": "Tata Salt 1kg",
         "quantity": 10,
         "unit": "packet",
-        "evidence": "Tata Salt 1kg के 10 packet",
+        "evidence": "Tata Salt 1kg के 10 packet भेजना",
+        "caseCountConstraints": [],
         "sku": "TAT-1KG",
         "name": "Tata Salt 1kg · packet",
         "match": {
           "accepted": true,
           "similarity": 0.7943,
           "margin": 0.2354,
-          "method": "SIE multilingual embeddings + explicit catalogue evidence",
-          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Documented alias, source identity, pack compatibility and quantity verified.",
           "candidates": [
             {
               "sku": "TAT-1KG",
               "name": "Tata Salt 1kg · packet",
               "similarity": 0.7943
-            },
-            {
-              "sku": "SUR-1KG",
-              "name": "Surf Excel Easy Wash 1kg · packet",
-              "similarity": 0.5589
-            },
-            {
-              "sku": "ASH-5KG",
-              "name": "Aashirvaad Atta 5kg · bag",
-              "similarity": 0.5195
             }
-          ]
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 10,
+                "unit": "packet",
+                "quote": "10 packet"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ]
+          }
         },
         "requestedQuantity": 10,
         "fulfilledQuantity": 10,
@@ -139,14 +183,14 @@
           "raw": "Safety: Safe\nCategories: None\nRefusal: No"
         },
         "delivery": "simulated_outbox",
-        "at": "2026-12-08T06:52:38.496Z"
+        "at": "2026-12-08T07:26:27.191Z"
       }
     ],
     "trace": [
       {
         "task": "read image",
         "model": "zai-org/GLM-OCR",
-        "ms": 679,
+        "ms": 680,
         "ok": true,
         "usage": {
           "input_tokens": 1182,
@@ -159,24 +203,24 @@
       {
         "task": "structured order extraction",
         "model": "Qwen/Qwen3.5-4B",
-        "ms": 6702,
+        "ms": 7419,
         "ok": true,
         "usage": {
-          "prompt_tokens": 457,
-          "completion_tokens": 103,
-          "total_tokens": 560,
+          "prompt_tokens": 535,
+          "completion_tokens": 111,
+          "total_tokens": 646,
           "prompt_tokens_details": {
-            "cached_tokens": 320
+            "cached_tokens": 448
           },
-          "credits_charged": 30,
-          "credits_charged_decimal": "30.000000",
+          "credits_charged": 34,
+          "credits_charged_decimal": "34.000000",
           "rate_book_version": "2026-12-03-production-bootstrap-v70"
         }
       },
       {
         "task": "catalogue matching",
         "model": "BAAI/bge-m3",
-        "ms": 1329,
+        "ms": 1155,
         "ok": true,
         "usage": {
           "input_tokens": 235,
@@ -188,17 +232,17 @@
       {
         "task": "outgoing message guard",
         "model": "Qwen/Qwen3Guard-Gen-4B",
-        "ms": 357,
+        "ms": 412,
         "ok": true,
         "usage": {
           "prompt_tokens": 567,
           "completion_tokens": 13,
           "total_tokens": 580,
           "prompt_tokens_details": {
-            "cached_tokens": 566
+            "cached_tokens": 288
           },
-          "credits_charged": 2,
-          "credits_charged_decimal": "2.000000",
+          "credits_charged": 3,
+          "credits_charged_decimal": "3.000000",
           "rate_book_version": "2026-12-03-production-bootstrap-v70"
         }
       }
@@ -206,12 +250,13 @@
     "transactionId": null,
     "proof": {
       "sourceGrounded": true,
+      "quantitiesVerified": true,
       "quantityConserved": true,
       "integerMoney": true,
       "inventoryUnchanged": true,
       "creditUnchanged": true,
       "approvalRequired": true
     },
-    "elapsedMs": 9067
+    "elapsedMs": 9666
   }
 }

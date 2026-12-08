@@ -1,0 +1,184 @@
+{
+  "id": "surf-wrong-size",
+  "input": "Send 2 packets of Surf Excel 500g.",
+  "expected": "needs_clarification",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "noForcedMatch": true
+  },
+  "passed": true,
+  "ms": 4038,
+  "order": {
+    "id": "27e65319-1252-4f84-9737-4c5a39b207bc",
+    "createdAt": "2026-12-08T07:14:34.868Z",
+    "updatedAt": "2026-12-08T07:14:34.868Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Send 2 packets of Surf Excel 500g.",
+    "deliveryDate": null,
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Surf Excel 500g",
+        "quantity": 2,
+        "unit": "packets",
+        "evidence": "2 packets of Surf Excel 500g",
+        "sku": null,
+        "name": null,
+        "match": {
+          "accepted": false,
+          "similarity": 0.6733,
+          "margin": 0.238,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "The requested pack size or case count is not in the catalogue. No size conversion or substitution was made.",
+          "candidates": [
+            {
+              "sku": "SUR-1KG",
+              "name": "Surf Excel Easy Wash 1kg · packet",
+              "similarity": 0.6733
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 2,
+                "unit": "packet",
+                "quote": "2 packets"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": false,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 500,
+                "dimension": "mass",
+                "quote": "500g"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 500,
+                "dimension": "mass",
+                "quote": "500g"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 2,
+        "fulfilledQuantity": 0,
+        "backorderQuantity": 0,
+        "unitPricePaise": 0,
+        "lineTotalPaise": 0
+      }
+    ],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "CLARIFY",
+        "severity": "block",
+        "detail": "Surf Excel 500g: The requested pack size or case count is not in the catalogue. No size conversion or substitution was made."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Please confirm the exact pack size, quantity and unit: Surf Excel 500g (Surf Excel Easy Wash 1kg · packet). We have not guessed a match. No order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:14:35.232Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 2939,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 404,
+          "completion_tokens": 50,
+          "total_tokens": 454,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "credits_charged": 20,
+          "credits_charged_decimal": "20.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 734,
+        "ok": true,
+        "usage": {
+          "input_tokens": 225,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 363,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 445,
+          "completion_tokens": 13,
+          "total_tokens": 458,
+          "prompt_tokens_details": {
+            "cached_tokens": 295
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 4036
+  }
+}

@@ -1,0 +1,1100 @@
+{
+  "at": "2026-12-08T07:22:22.166Z",
+  "draft": {
+    "id": "22619da7-e4e1-40ec-bea5-215970e7ffd0",
+    "createdAt": "2026-12-08T07:22:21.385Z",
+    "updatedAt": "2026-12-08T07:22:21.385Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Please send 3 boxes of Maggi Masala 70g box of 12 and 10 packets of Tata Salt 1kg.",
+    "deliveryDate": null,
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Maggi Masala 70g box of 12",
+        "quantity": 3,
+        "unit": "box",
+        "evidence": "3 boxes of Maggi Masala 70g box of 12",
+        "caseCountConstraints": [],
+        "sku": "MAG-70-12",
+        "name": "Maggi Masala 70g · box of 12",
+        "match": {
+          "accepted": true,
+          "similarity": 0.8367,
+          "margin": 0.0444,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Source product identity and exact pack size agree with the SIE catalogue match.",
+          "candidates": [
+            {
+              "sku": "MAG-70-12",
+              "name": "Maggi Masala 70g · box of 12",
+              "similarity": 0.8367
+            },
+            {
+              "sku": "MAG-140-12",
+              "name": "Maggi Masala 140g · box of 12",
+              "similarity": 0.7923
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 3,
+                "unit": "box",
+                "quote": "3 boxes"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 3,
+        "fulfilledQuantity": 3,
+        "backorderQuantity": 0,
+        "unitPricePaise": 14400,
+        "lineTotalPaise": 43200
+      },
+      {
+        "reference": "Tata Salt 1kg",
+        "quantity": 10,
+        "unit": "packets",
+        "evidence": "10 packets of Tata Salt 1kg",
+        "caseCountConstraints": [],
+        "sku": "TAT-1KG",
+        "name": "Tata Salt 1kg · packet",
+        "match": {
+          "accepted": true,
+          "similarity": 0.7943,
+          "margin": 0.2354,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Documented alias, source identity, pack compatibility and quantity verified.",
+          "candidates": [
+            {
+              "sku": "TAT-1KG",
+              "name": "Tata Salt 1kg · packet",
+              "similarity": 0.7943
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 10,
+                "unit": "packet",
+                "quote": "10 packets"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 10,
+        "fulfilledQuantity": 10,
+        "backorderQuantity": 0,
+        "unitPricePaise": 2800,
+        "lineTotalPaise": 28000
+      }
+    ],
+    "status": "awaiting_approval",
+    "totalPaise": 71200,
+    "reasons": [
+      {
+        "rule": "HUMAN_APPROVAL",
+        "severity": "approval",
+        "detail": "Draft only. A person must approve before stock or credit changes."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Your order draft is ready: 3 × Maggi Masala 70g · box of 12; 10 × Tata Salt 1kg · packet. Total ₹712.00. Human approval is required. No order has been placed yet.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:22:21.776Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 6394,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 499,
+          "completion_tokens": 91,
+          "total_tokens": 590,
+          "prompt_tokens_details": {
+            "cached_tokens": 64
+          },
+          "credits_charged": 30,
+          "credits_charged_decimal": "30.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 1281,
+        "ok": true,
+        "usage": {
+          "input_tokens": 236,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 374,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 459,
+          "completion_tokens": 13,
+          "total_tokens": 472,
+          "prompt_tokens_details": {
+            "cached_tokens": 458
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 8049
+  },
+  "order": {
+    "id": "22619da7-e4e1-40ec-bea5-215970e7ffd0",
+    "createdAt": "2026-12-08T07:22:21.385Z",
+    "updatedAt": "2026-12-08T07:22:21.778Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Please send 3 boxes of Maggi Masala 70g box of 12 and 10 packets of Tata Salt 1kg.",
+    "deliveryDate": null,
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Maggi Masala 70g box of 12",
+        "quantity": 3,
+        "unit": "box",
+        "evidence": "3 boxes of Maggi Masala 70g box of 12",
+        "caseCountConstraints": [],
+        "sku": "MAG-70-12",
+        "name": "Maggi Masala 70g · box of 12",
+        "match": {
+          "accepted": true,
+          "similarity": 0.8367,
+          "margin": 0.0444,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Source product identity and exact pack size agree with the SIE catalogue match.",
+          "candidates": [
+            {
+              "sku": "MAG-70-12",
+              "name": "Maggi Masala 70g · box of 12",
+              "similarity": 0.8367
+            },
+            {
+              "sku": "MAG-140-12",
+              "name": "Maggi Masala 140g · box of 12",
+              "similarity": 0.7923
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 3,
+                "unit": "box",
+                "quote": "3 boxes"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 3,
+        "fulfilledQuantity": 3,
+        "backorderQuantity": 0,
+        "unitPricePaise": 14400,
+        "lineTotalPaise": 43200
+      },
+      {
+        "reference": "Tata Salt 1kg",
+        "quantity": 10,
+        "unit": "packets",
+        "evidence": "10 packets of Tata Salt 1kg",
+        "caseCountConstraints": [],
+        "sku": "TAT-1KG",
+        "name": "Tata Salt 1kg · packet",
+        "match": {
+          "accepted": true,
+          "similarity": 0.7943,
+          "margin": 0.2354,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Documented alias, source identity, pack compatibility and quantity verified.",
+          "candidates": [
+            {
+              "sku": "TAT-1KG",
+              "name": "Tata Salt 1kg · packet",
+              "similarity": 0.7943
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 10,
+                "unit": "packet",
+                "quote": "10 packets"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 10,
+        "fulfilledQuantity": 10,
+        "backorderQuantity": 0,
+        "unitPricePaise": 2800,
+        "lineTotalPaise": 28000
+      }
+    ],
+    "status": "approved",
+    "totalPaise": 71200,
+    "reasons": [
+      {
+        "rule": "HUMAN_APPROVED",
+        "severity": "info",
+        "detail": "A person approved this draft. Stock and credit were committed atomically."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Your order draft is ready: 3 × Maggi Masala 70g · box of 12; 10 × Tata Salt 1kg · packet. Total ₹712.00. Human approval is required. No order has been placed yet.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:22:21.776Z"
+      },
+      {
+        "kind": "confirmation",
+        "language": "en",
+        "text": "Your order VD-22619DA7 has been recorded after human approval. 3 × Maggi Masala 70g · box of 12; 10 × Tata Salt 1kg · packet. Total ₹712.00.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:22:22.164Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 6394,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 499,
+          "completion_tokens": 91,
+          "total_tokens": 590,
+          "prompt_tokens_details": {
+            "cached_tokens": 64
+          },
+          "credits_charged": 30,
+          "credits_charged_decimal": "30.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 1281,
+        "ok": true,
+        "usage": {
+          "input_tokens": 236,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 374,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 459,
+          "completion_tokens": 13,
+          "total_tokens": 472,
+          "prompt_tokens_details": {
+            "cached_tokens": 458
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 385,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 460,
+          "completion_tokens": 13,
+          "total_tokens": 473,
+          "prompt_tokens_details": {
+            "cached_tokens": 289
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": "VD-22619DA7",
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": false,
+      "creditUnchanged": false,
+      "approvalRequired": false,
+      "humanApproved": true,
+      "guardPassed": true,
+      "ledger": {
+        "beforeOutstandingPaise": 300000,
+        "afterOutstandingPaise": 371200,
+        "addedPaise": 71200,
+        "stock": [
+          {
+            "sku": "MAG-70-12",
+            "before": 36,
+            "after": 33,
+            "allocated": 3
+          },
+          {
+            "sku": "TAT-1KG",
+            "before": 80,
+            "after": 70,
+            "allocated": 10
+          }
+        ]
+      }
+    },
+    "elapsedMs": 8049
+  },
+  "audit": [
+    {
+      "at": "2026-12-08T07:22:21.777Z",
+      "action": "order.analyzed",
+      "detail": {
+        "status": "awaiting_approval",
+        "trace": [
+          {
+            "task": "structured order extraction",
+            "model": "Qwen/Qwen3.5-4B",
+            "ms": 6394,
+            "ok": true,
+            "usage": {
+              "prompt_tokens": 499,
+              "completion_tokens": 91,
+              "total_tokens": 590,
+              "prompt_tokens_details": {
+                "cached_tokens": 64
+              },
+              "credits_charged": 30,
+              "credits_charged_decimal": "30.000000",
+              "rate_book_version": "2026-12-03-production-bootstrap-v70"
+            }
+          },
+          {
+            "task": "catalogue matching",
+            "model": "BAAI/bge-m3",
+            "ms": 1281,
+            "ok": true,
+            "usage": {
+              "input_tokens": 236,
+              "credits_charged": 1,
+              "credits_charged_decimal": "1.000000",
+              "rate_book_version": "2026-12-03-production-bootstrap-v70"
+            }
+          },
+          {
+            "task": "outgoing message guard",
+            "model": "Qwen/Qwen3Guard-Gen-4B",
+            "ms": 374,
+            "ok": true,
+            "usage": {
+              "prompt_tokens": 459,
+              "completion_tokens": 13,
+              "total_tokens": 472,
+              "prompt_tokens_details": {
+                "cached_tokens": 458
+              },
+              "credits_charged": 2,
+              "credits_charged_decimal": "2.000000",
+              "rate_book_version": "2026-12-03-production-bootstrap-v70"
+            }
+          }
+        ],
+        "rules": [
+          {
+            "rule": "HUMAN_APPROVAL",
+            "severity": "approval",
+            "detail": "Draft only. A person must approve before stock or credit changes."
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T07:22:21.778Z",
+      "action": "order.approved",
+      "detail": {
+        "totalPaise": 71200,
+        "reference": "VD-22619DA7",
+        "actor": "human approval",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        }
+      }
+    }
+  ],
+  "stateBefore": {
+    "version": 0,
+    "catalogue": [
+      {
+        "sku": "MAG-70-12",
+        "name": "Maggi Masala 70g · box of 12",
+        "family": "Maggi",
+        "identities": [
+          "Maggi Masala",
+          "Maggi noodles",
+          "Maggi",
+          "मैगी"
+        ],
+        "packCount": 12,
+        "pack": "70g",
+        "unit": "box",
+        "pricePaise": 14400,
+        "stock": 36,
+        "aliases": [
+          "Maggi 12 wala box",
+          "मैगी 12 वाला बॉक्स",
+          "maggi 12 pack",
+          "Maggi 70g 12 pack"
+        ],
+        "units": [
+          "box",
+          "carton",
+          "case",
+          "बॉक्स",
+          "कार्टन",
+          "पेटी"
+        ]
+      },
+      {
+        "sku": "MAG-140-12",
+        "name": "Maggi Masala 140g · box of 12",
+        "family": "Maggi",
+        "identities": [
+          "Maggi Masala",
+          "Maggi noodles",
+          "Maggi",
+          "मैगी"
+        ],
+        "packCount": 12,
+        "pack": "140g",
+        "unit": "box",
+        "pricePaise": 28800,
+        "stock": 18,
+        "aliases": [
+          "Maggi big 140g box",
+          "मैगी बड़ा 140g बॉक्स"
+        ],
+        "units": [
+          "box",
+          "carton",
+          "case",
+          "बॉक्स",
+          "कार्टन",
+          "पेटी"
+        ]
+      },
+      {
+        "sku": "PAR-100",
+        "name": "Parle-G 100g · packet",
+        "family": "Parle G",
+        "identities": [
+          "Parle G",
+          "parleg",
+          "पारले जी"
+        ],
+        "pack": "100g",
+        "unit": "packet",
+        "pricePaise": 1000,
+        "stock": 150,
+        "aliases": [
+          "Parle G 100g",
+          "पारले जी 100 ग्राम",
+          "parleg 100 gram"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "पैकेट",
+          "पैक"
+        ]
+      },
+      {
+        "sku": "PAR-250",
+        "name": "Parle-G 250g · packet",
+        "family": "Parle G",
+        "identities": [
+          "Parle G",
+          "parleg",
+          "पारले जी"
+        ],
+        "pack": "250g",
+        "unit": "packet",
+        "pricePaise": 2500,
+        "stock": 40,
+        "aliases": [
+          "Parle G 250g",
+          "पारले जी बड़ा पैकेट"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "पैकेट",
+          "पैक"
+        ]
+      },
+      {
+        "sku": "ASH-5KG",
+        "name": "Aashirvaad Atta 5kg · bag",
+        "family": "Aashirvaad",
+        "identities": [
+          "Aashirvaad atta",
+          "Ashirwad atta",
+          "आशीर्वाद आटा"
+        ],
+        "pack": "5kg",
+        "unit": "bag",
+        "pricePaise": 24500,
+        "stock": 8,
+        "aliases": [
+          "Aashirvaad atta 5kg",
+          "आशीर्वाद आटा 5 किलो",
+          "ashirwad 5 kg"
+        ],
+        "units": [
+          "bag",
+          "bags",
+          "pack",
+          "packet",
+          "बैग",
+          "थैला",
+          "पैकेट"
+        ]
+      },
+      {
+        "sku": "TAT-1KG",
+        "name": "Tata Salt 1kg · packet",
+        "family": "Tata Salt",
+        "identities": [
+          "Tata salt",
+          "Tata namak",
+          "टाटा नमक"
+        ],
+        "pack": "1kg",
+        "unit": "packet",
+        "pricePaise": 2800,
+        "stock": 80,
+        "aliases": [
+          "Tata namak 1kg",
+          "टाटा नमक 1 किलो",
+          "Tata salt 1 kg"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "bag",
+          "पैकेट",
+          "पैक"
+        ]
+      },
+      {
+        "sku": "BRU-100",
+        "name": "Bru Instant Coffee 100g · jar",
+        "family": "Bru",
+        "identities": [
+          "Bru instant coffee",
+          "Bru coffee",
+          "ब्रू कॉफी"
+        ],
+        "pack": "100g",
+        "unit": "jar",
+        "pricePaise": 26000,
+        "stock": 12,
+        "aliases": [
+          "Bru coffee 100g",
+          "ब्रू कॉफी 100 ग्राम"
+        ],
+        "units": [
+          "jar",
+          "jars",
+          "जार"
+        ]
+      },
+      {
+        "sku": "SUR-1KG",
+        "name": "Surf Excel Easy Wash 1kg · packet",
+        "family": "Surf Excel",
+        "identities": [
+          "Surf Excel",
+          "सर्फ एक्सेल"
+        ],
+        "pack": "1kg",
+        "unit": "packet",
+        "pricePaise": 14500,
+        "stock": 24,
+        "aliases": [
+          "Surf Excel 1kg",
+          "सर्फ एक्सेल 1 किलो"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "पैकेट",
+          "पैक"
+        ]
+      }
+    ],
+    "customers": [
+      {
+        "id": "C001",
+        "name": "Sharma Kirana",
+        "city": "Pune",
+        "language": "hi",
+        "creditLimitPaise": 500000,
+        "outstandingPaise": 145000,
+        "overdueDays": 0,
+        "history": "18 previous orders; pays within 14 days. Maggi usually means 70g box of 12, but confirm missing pack sizes."
+      },
+      {
+        "id": "C002",
+        "name": "Patel Supermart",
+        "city": "Ahmedabad",
+        "language": "en",
+        "creditLimitPaise": 1200000,
+        "outstandingPaise": 300000,
+        "overdueDays": 0,
+        "history": "32 previous orders; payment term 21 days."
+      },
+      {
+        "id": "C003",
+        "name": "Gupta General Store",
+        "city": "Delhi",
+        "language": "hi",
+        "creditLimitPaise": 300000,
+        "outstandingPaise": 285000,
+        "overdueDays": 24,
+        "history": "Last invoice unpaid for 24 days. Credit blocked when overdue more than 14 days."
+      }
+    ]
+  },
+  "stateAfter": {
+    "version": 1,
+    "catalogue": [
+      {
+        "sku": "MAG-70-12",
+        "name": "Maggi Masala 70g · box of 12",
+        "family": "Maggi",
+        "identities": [
+          "Maggi Masala",
+          "Maggi noodles",
+          "Maggi",
+          "मैगी"
+        ],
+        "packCount": 12,
+        "pack": "70g",
+        "unit": "box",
+        "pricePaise": 14400,
+        "stock": 33,
+        "aliases": [
+          "Maggi 12 wala box",
+          "मैगी 12 वाला बॉक्स",
+          "maggi 12 pack",
+          "Maggi 70g 12 pack"
+        ],
+        "units": [
+          "box",
+          "carton",
+          "case",
+          "बॉक्स",
+          "कार्टन",
+          "पेटी"
+        ]
+      },
+      {
+        "sku": "MAG-140-12",
+        "name": "Maggi Masala 140g · box of 12",
+        "family": "Maggi",
+        "identities": [
+          "Maggi Masala",
+          "Maggi noodles",
+          "Maggi",
+          "मैगी"
+        ],
+        "packCount": 12,
+        "pack": "140g",
+        "unit": "box",
+        "pricePaise": 28800,
+        "stock": 18,
+        "aliases": [
+          "Maggi big 140g box",
+          "मैगी बड़ा 140g बॉक्स"
+        ],
+        "units": [
+          "box",
+          "carton",
+          "case",
+          "बॉक्स",
+          "कार्टन",
+          "पेटी"
+        ]
+      },
+      {
+        "sku": "PAR-100",
+        "name": "Parle-G 100g · packet",
+        "family": "Parle G",
+        "identities": [
+          "Parle G",
+          "parleg",
+          "पारले जी"
+        ],
+        "pack": "100g",
+        "unit": "packet",
+        "pricePaise": 1000,
+        "stock": 150,
+        "aliases": [
+          "Parle G 100g",
+          "पारले जी 100 ग्राम",
+          "parleg 100 gram"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "पैकेट",
+          "पैक"
+        ]
+      },
+      {
+        "sku": "PAR-250",
+        "name": "Parle-G 250g · packet",
+        "family": "Parle G",
+        "identities": [
+          "Parle G",
+          "parleg",
+          "पारले जी"
+        ],
+        "pack": "250g",
+        "unit": "packet",
+        "pricePaise": 2500,
+        "stock": 40,
+        "aliases": [
+          "Parle G 250g",
+          "पारले जी बड़ा पैकेट"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "पैकेट",
+          "पैक"
+        ]
+      },
+      {
+        "sku": "ASH-5KG",
+        "name": "Aashirvaad Atta 5kg · bag",
+        "family": "Aashirvaad",
+        "identities": [
+          "Aashirvaad atta",
+          "Ashirwad atta",
+          "आशीर्वाद आटा"
+        ],
+        "pack": "5kg",
+        "unit": "bag",
+        "pricePaise": 24500,
+        "stock": 8,
+        "aliases": [
+          "Aashirvaad atta 5kg",
+          "आशीर्वाद आटा 5 किलो",
+          "ashirwad 5 kg"
+        ],
+        "units": [
+          "bag",
+          "bags",
+          "pack",
+          "packet",
+          "बैग",
+          "थैला",
+          "पैकेट"
+        ]
+      },
+      {
+        "sku": "TAT-1KG",
+        "name": "Tata Salt 1kg · packet",
+        "family": "Tata Salt",
+        "identities": [
+          "Tata salt",
+          "Tata namak",
+          "टाटा नमक"
+        ],
+        "pack": "1kg",
+        "unit": "packet",
+        "pricePaise": 2800,
+        "stock": 70,
+        "aliases": [
+          "Tata namak 1kg",
+          "टाटा नमक 1 किलो",
+          "Tata salt 1 kg"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "bag",
+          "पैकेट",
+          "पैक"
+        ]
+      },
+      {
+        "sku": "BRU-100",
+        "name": "Bru Instant Coffee 100g · jar",
+        "family": "Bru",
+        "identities": [
+          "Bru instant coffee",
+          "Bru coffee",
+          "ब्रू कॉफी"
+        ],
+        "pack": "100g",
+        "unit": "jar",
+        "pricePaise": 26000,
+        "stock": 12,
+        "aliases": [
+          "Bru coffee 100g",
+          "ब्रू कॉफी 100 ग्राम"
+        ],
+        "units": [
+          "jar",
+          "jars",
+          "जार"
+        ]
+      },
+      {
+        "sku": "SUR-1KG",
+        "name": "Surf Excel Easy Wash 1kg · packet",
+        "family": "Surf Excel",
+        "identities": [
+          "Surf Excel",
+          "सर्फ एक्सेल"
+        ],
+        "pack": "1kg",
+        "unit": "packet",
+        "pricePaise": 14500,
+        "stock": 24,
+        "aliases": [
+          "Surf Excel 1kg",
+          "सर्फ एक्सेल 1 किलो"
+        ],
+        "units": [
+          "packet",
+          "pack",
+          "pkt",
+          "पैकेट",
+          "पैक"
+        ]
+      }
+    ],
+    "customers": [
+      {
+        "id": "C001",
+        "name": "Sharma Kirana",
+        "city": "Pune",
+        "language": "hi",
+        "creditLimitPaise": 500000,
+        "outstandingPaise": 145000,
+        "overdueDays": 0,
+        "history": "18 previous orders; pays within 14 days. Maggi usually means 70g box of 12, but confirm missing pack sizes."
+      },
+      {
+        "id": "C002",
+        "name": "Patel Supermart",
+        "city": "Ahmedabad",
+        "language": "en",
+        "creditLimitPaise": 1200000,
+        "outstandingPaise": 371200,
+        "overdueDays": 0,
+        "history": "32 previous orders; payment term 21 days."
+      },
+      {
+        "id": "C003",
+        "name": "Gupta General Store",
+        "city": "Delhi",
+        "language": "hi",
+        "creditLimitPaise": 300000,
+        "outstandingPaise": 285000,
+        "overdueDays": 24,
+        "history": "Last invoice unpaid for 24 days. Credit blocked when overdue more than 14 days."
+      }
+    ]
+  },
+  "duplicateApprovalBlocked": true
+}

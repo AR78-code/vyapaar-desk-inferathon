@@ -1,1 +1,19 @@
-{"name":"vyapaar-desk","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node --env-file=../.env scripts/dev.mjs","build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs","validate":"node scripts/validate-artifact.mjs","eval":"node --env-file=../.env scripts/evaluate.mjs"},"engines":{"node":">=22"}}
+{
+  "name": "vyapaar-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-artifact.mjs",
+    "eval": "node scripts/evaluate.mjs",
+    "eval:extended": "node scripts/evaluate-extended.mjs",
+    "review": "node scripts/build-review.mjs",
+    "verify:evidence": "node scripts/replay-evidence.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

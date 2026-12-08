@@ -1,0 +1,174 @@
+{
+  "id": "unknown-shampoo",
+  "input": "Send 3 bottles of Dove shampoo 180ml.",
+  "expected": "needs_clarification",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "noForcedMatch": true
+  },
+  "passed": true,
+  "ms": 4603,
+  "order": {
+    "id": "22961c68-63e3-48e0-8ef8-fa2ff723db07",
+    "createdAt": "2026-12-08T07:34:12.581Z",
+    "updatedAt": "2026-12-08T07:34:12.581Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Send 3 bottles of Dove shampoo 180ml.",
+    "deliveryDate": null,
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Dove shampoo 180ml",
+        "quantity": 3,
+        "unit": "bottles",
+        "evidence": "Send 3 bottles of Dove shampoo 180ml.",
+        "caseCountConstraints": [],
+        "sku": null,
+        "name": null,
+        "match": {
+          "accepted": false,
+          "similarity": 0.3931,
+          "margin": 0.0161,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Order unit is missing or unsupported.",
+          "candidates": [],
+          "identitySupported": false,
+          "quantityProof": {
+            "verified": false,
+            "reason": "Order unit is missing or unsupported.",
+            "observed": []
+          },
+          "productProof": {
+            "identity": false,
+            "packExplicit": true,
+            "packCompatible": false,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 180,
+                "dimension": "volume",
+                "quote": "180ml"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 180,
+                "dimension": "volume",
+                "quote": "180ml"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 3,
+        "fulfilledQuantity": 0,
+        "backorderQuantity": 0,
+        "unitPricePaise": 0,
+        "lineTotalPaise": 0
+      }
+    ],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "CLARIFY",
+        "severity": "block",
+        "detail": "Dove shampoo 180ml: Order unit is missing or unsupported."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "We could not find these products in our catalogue: Dove shampoo 180ml. Please verify the product names or contact your distributor. No substitute was selected and no order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:34:13.068Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 3233,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 482,
+          "completion_tokens": 54,
+          "total_tokens": 536,
+          "prompt_tokens_details": {
+            "cached_tokens": 448
+          },
+          "credits_charged": 23,
+          "credits_charged_decimal": "23.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 882,
+        "ok": true,
+        "usage": {
+          "input_tokens": 225,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 486,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 441,
+          "completion_tokens": 13,
+          "total_tokens": 454,
+          "prompt_tokens_details": {
+            "cached_tokens": 294
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": false,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 4601
+  }
+}

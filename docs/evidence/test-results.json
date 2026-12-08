@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-08T07:34:24.767252+00:00",
+  "command": "node --test tests/*.test.mjs",
+  "passed": 43,
+  "failed": 0,
+  "tests": 43,
+  "scope": "Deterministic source grounding, catalogue safety, business rules, guard failures, revisions and transactional persistence; no inference calls."
+}

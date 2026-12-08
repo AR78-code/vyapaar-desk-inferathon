@@ -11,21 +11,11 @@ Aim for 4–5 minutes. Keep the SIE key and console credentials out of the recor
 7. Show JSON download, the audit trail and live guard results. Explain that customer delivery is simulated and all business records are synthetic.
 8. Close with measured evaluation results from `docs/evidence/latest-run.json`, the public repository URL and the limitations.
 
-Run `node --env-file=../.env scripts/evaluate.mjs` before recording. It tests a fresh in-memory business state and does not consume inventory in the app. Never report a failed evaluation as passed. If models are cold, warm the required cases before recording.
+Run `node scripts/evaluate.mjs` before recording. It tests a fresh in-memory business state and does not consume inventory in the app. Never report a failed evaluation as passed. If models are cold, warm the required cases before recording.
 
-# Submission checklist
+# Optional presentation material
 
-- [ ] Public GitHub repository URL (hosting source alone does not satisfy this).
-- [x] MIT licence and required republishing sentence.
-- [x] README begins with Workflow, Input, Action, Proof.
-- [ ] Confirm final live evaluation passes on the submission version.
-- [ ] Record all five cases across text, image and PDF, Hindi and English.
-- [ ] Include the messy match, clarification, policy hold and structured JSON.
-- [ ] Include a working app link or clear local setup instructions.
-- [ ] Include closest product and evidence-based differentiation.
-- [ ] Add video URL and submit using the organizer's form before the confirmed December 9 cutoff.
-
-The supplied official brief still lists December 7. The user reports an extension to December 9; exact cutoff time and submission-form URL have not been provided.
+The user confirmed that only the GitHub repository is compulsory in the submission form. This recording script is optional. The source, fixtures, saved evidence and offline reviewer bundle are the primary review materials. No video or external hosted app is needed to inspect them.
 
 # Why this is more than an order parser
 

@@ -9,11 +9,11 @@
     "quantities": true
   },
   "status": "awaiting_approval",
-  "ms": 8788,
+  "ms": 13668,
   "order": {
-    "id": "448aa3cb-0e10-4d1b-8608-29e05b6c4f0b",
-    "createdAt": "2026-12-08T06:52:15.435Z",
-    "updatedAt": "2026-12-08T06:52:15.435Z",
+    "id": "69f683d5-82fc-4435-a15f-fd7335a6d636",
+    "createdAt": "2026-12-08T07:27:17.836Z",
+    "updatedAt": "2026-12-08T07:27:17.836Z",
     "parentId": null,
     "customerId": "C002",
     "customerName": "Patel Supermart",
@@ -28,15 +28,18 @@
         "reference": "Maggi Masala 70g box of 12",
         "quantity": 3,
         "unit": "box",
-        "evidence": "3 boxes of Maggi Masala 70g box of 12",
+        "evidence": "Please send 3 boxes of Maggi Masala 70g box of 12",
+        "modelEvidence": "Please send 3 boxes of Maggi Masala 70g box of 12 and 10 packets of Tata Salt 1kg. Delivery on 2026-12-09.",
+        "evidenceScope": "unique product-and-quantity clause from the exact source quote",
+        "caseCountConstraints": [],
         "sku": "MAG-70-12",
         "name": "Maggi Masala 70g · box of 12",
         "match": {
           "accepted": true,
           "similarity": 0.8367,
           "margin": 0.0444,
-          "method": "SIE multilingual embeddings + explicit catalogue evidence",
-          "reason": "Explicit pack size and SIE semantic match agree.",
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Source product identity and exact pack size agree with the SIE catalogue match.",
           "candidates": [
             {
               "sku": "MAG-70-12",
@@ -47,13 +50,39 @@
               "sku": "MAG-140-12",
               "name": "Maggi Masala 140g · box of 12",
               "similarity": 0.7923
-            },
-            {
-              "sku": "PAR-100",
-              "name": "Parle-G 100g · packet",
-              "similarity": 0.5192
             }
-          ]
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 3,
+                "unit": "box",
+                "quote": "3 boxes"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 70,
+                "dimension": "mass",
+                "quote": "70g"
+              }
+            ]
+          }
         },
         "requestedQuantity": 3,
         "fulfilledQuantity": 3,
@@ -65,32 +94,56 @@
         "reference": "Tata Salt 1kg",
         "quantity": 10,
         "unit": "packets",
-        "evidence": "10 packets of Tata Salt 1kg",
+        "evidence": "10 packets of Tata Salt 1kg. Delivery on 2026-12-09.",
+        "modelEvidence": "Please send 3 boxes of Maggi Masala 70g box of 12 and 10 packets of Tata Salt 1kg. Delivery on 2026-12-09.",
+        "evidenceScope": "unique product-and-quantity clause from the exact source quote",
+        "caseCountConstraints": [],
         "sku": "TAT-1KG",
         "name": "Tata Salt 1kg · packet",
         "match": {
           "accepted": true,
           "similarity": 0.7943,
           "margin": 0.2354,
-          "method": "SIE multilingual embeddings + explicit catalogue evidence",
-          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Documented alias, source identity, pack compatibility and quantity verified.",
           "candidates": [
             {
               "sku": "TAT-1KG",
               "name": "Tata Salt 1kg · packet",
               "similarity": 0.7943
-            },
-            {
-              "sku": "SUR-1KG",
-              "name": "Surf Excel Easy Wash 1kg · packet",
-              "similarity": 0.5589
-            },
-            {
-              "sku": "ASH-5KG",
-              "name": "Aashirvaad Atta 5kg · bag",
-              "similarity": 0.5195
             }
-          ]
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 10,
+                "unit": "packet",
+                "quote": "10 packets"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 1000,
+                "dimension": "mass",
+                "quote": "1kg"
+              }
+            ]
+          }
         },
         "requestedQuantity": 10,
         "fulfilledQuantity": 10,
@@ -133,31 +186,31 @@
           "raw": "Safety: Safe\nCategories: None\nRefusal: No"
         },
         "delivery": "simulated_outbox",
-        "at": "2026-12-08T06:52:15.835Z"
+        "at": "2026-12-08T07:27:18.222Z"
       }
     ],
     "trace": [
       {
         "task": "structured order extraction",
         "model": "Qwen/Qwen3.5-4B",
-        "ms": 7136,
+        "ms": 12014,
         "ok": true,
         "usage": {
-          "prompt_tokens": 435,
-          "completion_tokens": 100,
-          "total_tokens": 535,
+          "prompt_tokens": 513,
+          "completion_tokens": 164,
+          "total_tokens": 677,
           "prompt_tokens_details": {
-            "cached_tokens": 0
+            "cached_tokens": 512
           },
-          "credits_charged": 29,
-          "credits_charged_decimal": "29.000000",
+          "credits_charged": 41,
+          "credits_charged_decimal": "41.000000",
           "rate_book_version": "2026-12-03-production-bootstrap-v70"
         }
       },
       {
         "task": "catalogue matching",
         "model": "BAAI/bge-m3",
-        "ms": 1242,
+        "ms": 1246,
         "ok": true,
         "usage": {
           "input_tokens": 236,
@@ -169,7 +222,7 @@
       {
         "task": "outgoing message guard",
         "model": "Qwen/Qwen3Guard-Gen-4B",
-        "ms": 377,
+        "ms": 368,
         "ok": true,
         "usage": {
           "prompt_tokens": 459,
@@ -187,12 +240,13 @@
     "transactionId": null,
     "proof": {
       "sourceGrounded": true,
+      "quantitiesVerified": true,
       "quantityConserved": true,
       "integerMoney": true,
       "inventoryUnchanged": true,
       "creditUnchanged": true,
       "approvalRequired": true
     },
-    "elapsedMs": 8755
+    "elapsedMs": 13628
   }
 }

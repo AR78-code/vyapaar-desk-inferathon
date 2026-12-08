@@ -1,0 +1,177 @@
+{
+  "id": "maggi-pack-missing",
+  "input": "Send 2 boxes of Maggi.",
+  "expected": "needs_clarification",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "noForcedMatch": true
+  },
+  "passed": true,
+  "ms": 3203,
+  "order": {
+    "id": "1b11d72c-132f-49db-85a7-850589e95a8c",
+    "createdAt": "2026-12-08T07:14:43.782Z",
+    "updatedAt": "2026-12-08T07:14:43.782Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Send 2 boxes of Maggi.",
+    "deliveryDate": null,
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Maggi",
+        "quantity": 2,
+        "unit": "box",
+        "evidence": "2 boxes of Maggi",
+        "sku": null,
+        "name": null,
+        "match": {
+          "accepted": false,
+          "similarity": 0.5296,
+          "margin": 0.0414,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "Pack size is missing or ambiguous; multiple catalogue variants fit.",
+          "candidates": [
+            {
+              "sku": "MAG-140-12",
+              "name": "Maggi Masala 140g · box of 12",
+              "similarity": 0.5296
+            },
+            {
+              "sku": "MAG-70-12",
+              "name": "Maggi Masala 70g · box of 12",
+              "similarity": 0.4882
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 2,
+                "unit": "box",
+                "quote": "2 boxes"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": false,
+            "packCompatible": true,
+            "caseCompatible": true,
+            "sourcePacks": [],
+            "referencePacks": []
+          }
+        },
+        "requestedQuantity": 2,
+        "fulfilledQuantity": 0,
+        "backorderQuantity": 0,
+        "unitPricePaise": 0,
+        "lineTotalPaise": 0
+      }
+    ],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "CLARIFY",
+        "severity": "block",
+        "detail": "Maggi: Pack size is missing or ambiguous; multiple catalogue variants fit."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Please confirm the exact pack size, quantity and unit: Maggi (Maggi Masala 140g · box of 12 / Maggi Masala 70g · box of 12). We have not guessed a match. No order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:14:44.144Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 2066,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 398,
+          "completion_tokens": 37,
+          "total_tokens": 435,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "credits_charged": 18,
+          "credits_charged_decimal": "18.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 773,
+        "ok": true,
+        "usage": {
+          "input_tokens": 223,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 362,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 460,
+          "completion_tokens": 13,
+          "total_tokens": 473,
+          "prompt_tokens_details": {
+            "cached_tokens": 297
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 3201
+  }
+}

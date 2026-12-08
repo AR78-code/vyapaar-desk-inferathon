@@ -1,0 +1,184 @@
+{
+  "id": "salt-wrong-size",
+  "input": "Send 3 packets of Tata Salt 2kg.",
+  "expected": "needs_clarification",
+  "checks": {
+    "status": true,
+    "guard": true,
+    "noAutomaticCommit": true,
+    "sourceGrounded": true,
+    "noForcedMatch": true
+  },
+  "passed": true,
+  "ms": 3775,
+  "order": {
+    "id": "6c69f308-78e2-454f-8e4e-80b0e2914652",
+    "createdAt": "2026-12-08T07:14:26.772Z",
+    "updatedAt": "2026-12-08T07:14:26.772Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "text",
+    "filename": null,
+    "sourceText": "Send 3 packets of Tata Salt 2kg.",
+    "deliveryDate": null,
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Tata Salt 2kg",
+        "quantity": 3,
+        "unit": "packets",
+        "evidence": "3 packets of Tata Salt 2kg",
+        "sku": null,
+        "name": null,
+        "match": {
+          "accepted": false,
+          "similarity": 0.7188,
+          "margin": 0.1921,
+          "method": "SIE multilingual embeddings + source identity + exact pack checks",
+          "reason": "The requested pack size or case count is not in the catalogue. No size conversion or substitution was made.",
+          "candidates": [
+            {
+              "sku": "TAT-1KG",
+              "name": "Tata Salt 1kg · packet",
+              "similarity": 0.7188
+            }
+          ],
+          "quantityProof": {
+            "verified": true,
+            "observed": [
+              {
+                "quantity": 3,
+                "unit": "packet",
+                "quote": "3 packets"
+              }
+            ],
+            "reason": "Requested quantity and unit verified against the source."
+          },
+          "productProof": {
+            "identity": true,
+            "packExplicit": true,
+            "packCompatible": false,
+            "caseCompatible": true,
+            "sourcePacks": [
+              {
+                "value": 2000,
+                "dimension": "mass",
+                "quote": "2kg"
+              }
+            ],
+            "referencePacks": [
+              {
+                "value": 2000,
+                "dimension": "mass",
+                "quote": "2kg"
+              }
+            ]
+          }
+        },
+        "requestedQuantity": 3,
+        "fulfilledQuantity": 0,
+        "backorderQuantity": 0,
+        "unitPricePaise": 0,
+        "lineTotalPaise": 0
+      }
+    ],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "CLARIFY",
+        "severity": "block",
+        "detail": "Tata Salt 2kg: The requested pack size or case count is not in the catalogue. No size conversion or substitution was made."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Please confirm the exact pack size, quantity and unit: Tata Salt 2kg (Tata Salt 1kg · packet). We have not guessed a match. No order has been placed.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T07:14:27.132Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 2688,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 402,
+          "completion_tokens": 46,
+          "total_tokens": 448,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "credits_charged": 20,
+          "credits_charged_decimal": "20.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 725,
+        "ok": true,
+        "usage": {
+          "input_tokens": 225,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 360,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 441,
+          "completion_tokens": 13,
+          "total_tokens": 454,
+          "prompt_tokens_details": {
+            "cached_tokens": 295
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantitiesVerified": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 3773
+  }
+}
