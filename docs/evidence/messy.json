@@ -1,0 +1,198 @@
+{
+  "id": "messy",
+  "passed": true,
+  "checks": {
+    "status": true,
+    "language": true,
+    "guard": true,
+    "format": true,
+    "messyMatch": true
+  },
+  "status": "awaiting_approval",
+  "ms": 8648,
+  "order": {
+    "id": "04913027-0c84-40a3-964e-d41393650b96",
+    "createdAt": "2026-12-08T06:53:10.607Z",
+    "updatedAt": "2026-12-08T06:53:10.607Z",
+    "parentId": null,
+    "customerId": "C001",
+    "customerName": "Sharma Kirana",
+    "language": "hi",
+    "format": "text",
+    "filename": null,
+    "sourceText": "भैया Maggi 12 वाला box 2 carton और Parle G 100g के 5 packet भेजना। डिलीवरी 2026-12-09 को।",
+    "deliveryDate": "2026-12-09",
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Maggi 12 वाला box",
+        "quantity": 2,
+        "unit": "carton",
+        "evidence": "Maggi 12 वाला box 2 carton",
+        "sku": "MAG-70-12",
+        "name": "Maggi Masala 70g · box of 12",
+        "match": {
+          "accepted": true,
+          "similarity": 0.6891,
+          "margin": 0.0053,
+          "method": "SIE multilingual embeddings + explicit catalogue evidence",
+          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "candidates": [
+            {
+              "sku": "MAG-70-12",
+              "name": "Maggi Masala 70g · box of 12",
+              "similarity": 0.6891
+            },
+            {
+              "sku": "MAG-140-12",
+              "name": "Maggi Masala 140g · box of 12",
+              "similarity": 0.6838
+            },
+            {
+              "sku": "PAR-250",
+              "name": "Parle-G 250g · packet",
+              "similarity": 0.4358
+            }
+          ]
+        },
+        "requestedQuantity": 2,
+        "fulfilledQuantity": 2,
+        "backorderQuantity": 0,
+        "unitPricePaise": 14400,
+        "lineTotalPaise": 28800
+      },
+      {
+        "reference": "Parle G 100g",
+        "quantity": 5,
+        "unit": "packet",
+        "evidence": "Parle G 100g के 5 packet",
+        "sku": "PAR-100",
+        "name": "Parle-G 100g · packet",
+        "match": {
+          "accepted": true,
+          "similarity": 0.7491,
+          "margin": 0.0808,
+          "method": "SIE multilingual embeddings + explicit catalogue evidence",
+          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "candidates": [
+            {
+              "sku": "PAR-100",
+              "name": "Parle-G 100g · packet",
+              "similarity": 0.7491
+            },
+            {
+              "sku": "PAR-250",
+              "name": "Parle-G 250g · packet",
+              "similarity": 0.6683
+            },
+            {
+              "sku": "BRU-100",
+              "name": "Bru Instant Coffee 100g · jar",
+              "similarity": 0.4693
+            }
+          ]
+        },
+        "requestedQuantity": 5,
+        "fulfilledQuantity": 5,
+        "backorderQuantity": 0,
+        "unitPricePaise": 1000,
+        "lineTotalPaise": 5000
+      }
+    ],
+    "status": "awaiting_approval",
+    "totalPaise": 33800,
+    "reasons": [
+      {
+        "rule": "HUMAN_APPROVAL",
+        "severity": "approval",
+        "detail": "Draft only. A person must approve before stock or credit changes."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C001",
+      "name": "Sharma Kirana",
+      "city": "Pune",
+      "language": "hi",
+      "creditLimitPaise": 500000,
+      "outstandingPaise": 145000,
+      "overdueDays": 0,
+      "history": "18 previous orders; pays within 14 days. Maggi usually means 70g box of 12, but confirm missing pack sizes."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "hi",
+        "text": "आपके ऑर्डर का ड्राफ्ट तैयार है: 2 × Maggi Masala 70g · box of 12; 5 × Parle-G 100g · packet। कुल ₹338.00। मानवीय स्वीकृति बाकी है। अभी ऑर्डर दर्ज नहीं हुआ है।",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T06:53:11.009Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 7010,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 95,
+          "total_tokens": 534,
+          "prompt_tokens_details": {
+            "cached_tokens": 320
+          },
+          "credits_charged": 28,
+          "credits_charged_decimal": "28.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 1228,
+        "ok": true,
+        "usage": {
+          "input_tokens": 233,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 384,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 528,
+          "completion_tokens": 13,
+          "total_tokens": 541,
+          "prompt_tokens_details": {
+            "cached_tokens": 527
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 8622
+  }
+}

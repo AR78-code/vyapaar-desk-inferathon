@@ -1,0 +1,169 @@
+{
+  "id": "unclear",
+  "passed": true,
+  "checks": {
+    "status": true,
+    "language": true,
+    "guard": true,
+    "format": true,
+    "noGuess": true
+  },
+  "status": "needs_clarification",
+  "ms": 5631,
+  "order": {
+    "id": "3dd08771-cb4f-4deb-a3c9-545eebc9306f",
+    "createdAt": "2026-12-08T06:52:29.058Z",
+    "updatedAt": "2026-12-08T06:52:29.058Z",
+    "parentId": null,
+    "customerId": "C001",
+    "customerName": "Sharma Kirana",
+    "language": "hi",
+    "format": "image",
+    "filename": "unclear-order.png",
+    "sourceText": "CUSTOMER ORDER / गुरुआहक का अंशदर्श\n\nशर्मा करीना\n\nParle G के 5 packet भेजना\n\nकोन सा पेक है? नाम बस �Parle G लाइड है\n\nSYNTHETIC DEMO · 08 DEC 2026",
+    "deliveryDate": null,
+    "notes": "SYNTHETIC DEMO · 08 DEC 2026",
+    "lines": [
+      {
+        "reference": "Parle G",
+        "quantity": 5,
+        "unit": "packet",
+        "evidence": "Parle G के 5 packet",
+        "sku": null,
+        "name": null,
+        "match": {
+          "accepted": false,
+          "similarity": 0.6202,
+          "margin": 0.0054,
+          "method": "SIE multilingual embeddings + explicit catalogue evidence",
+          "reason": "Pack size is missing; multiple catalogue variants fit.",
+          "candidates": [
+            {
+              "sku": "PAR-100",
+              "name": "Parle-G 100g · packet",
+              "similarity": 0.6202
+            },
+            {
+              "sku": "PAR-250",
+              "name": "Parle-G 250g · packet",
+              "similarity": 0.6148
+            }
+          ]
+        },
+        "requestedQuantity": 5,
+        "fulfilledQuantity": 0,
+        "backorderQuantity": 0,
+        "unitPricePaise": 0,
+        "lineTotalPaise": 0
+      }
+    ],
+    "status": "needs_clarification",
+    "totalPaise": 0,
+    "reasons": [
+      {
+        "rule": "CLARIFY",
+        "severity": "block",
+        "detail": "Parle G: Pack size is missing; multiple catalogue variants fit."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C001",
+      "name": "Sharma Kirana",
+      "city": "Pune",
+      "language": "hi",
+      "creditLimitPaise": 500000,
+      "outstandingPaise": 145000,
+      "overdueDays": 0,
+      "history": "18 previous orders; pays within 14 days. Maggi usually means 70g box of 12, but confirm missing pack sizes."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "hi",
+        "text": "कृपया सामान का सही पैक साइज़, मात्रा और यूनिट बताएं: Parle G (Parle-G 100g · packet / Parle-G 250g · packet)। अनुमान से कोई सामान नहीं चुना गया है। ऑर्डर दर्ज नहीं हुआ है।",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T06:52:29.424Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "read image",
+        "model": "zai-org/GLM-OCR",
+        "ms": 745,
+        "ok": true,
+        "usage": {
+          "input_tokens": 1182,
+          "images": 1,
+          "credits_charged": 25,
+          "credits_charged_decimal": "25.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 3715,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 462,
+          "completion_tokens": 59,
+          "total_tokens": 521,
+          "prompt_tokens_details": {
+            "cached_tokens": 320
+          },
+          "credits_charged": 24,
+          "credits_charged_decimal": "24.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 801,
+        "ok": true,
+        "usage": {
+          "input_tokens": 224,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 365,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 537,
+          "completion_tokens": 13,
+          "total_tokens": 550,
+          "prompt_tokens_details": {
+            "cached_tokens": 536
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 5626
+  }
+}

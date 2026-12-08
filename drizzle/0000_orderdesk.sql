@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS workspace_state (id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, status TEXT NOT NULL, data TEXT NOT NULL);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT, at TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL);

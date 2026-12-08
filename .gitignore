@@ -1,0 +1,8 @@
+dist/
+.openai/*.local.*
+.env
+.env.*
+!.env.example
+.data/
+node_modules/
+src/assets.js

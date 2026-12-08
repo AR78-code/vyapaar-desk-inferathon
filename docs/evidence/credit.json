@@ -1,0 +1,217 @@
+{
+  "id": "credit",
+  "passed": true,
+  "checks": {
+    "status": true,
+    "language": true,
+    "guard": true,
+    "format": true,
+    "creditHold": true,
+    "extractedProducts": true
+  },
+  "status": "held",
+  "ms": 9071,
+  "order": {
+    "id": "4c2d7bee-57bd-4bf5-927f-e938e7fe75f2",
+    "createdAt": "2026-12-08T06:52:38.138Z",
+    "updatedAt": "2026-12-08T06:52:38.138Z",
+    "parentId": null,
+    "customerId": "C003",
+    "customerName": "Gupta General Store",
+    "language": "hi",
+    "format": "image",
+    "filename": "credit-order.png",
+    "sourceText": "CUSTOMER ORDER / गुपुता जनरल सूतोर\n\nAashirvaad Atta 5kg के 2 bag भेजना\n\nTata Salt 1kg के 10 packet भेजना\n\nSYNTHETIC DEMO · 08 DEC 2026",
+    "deliveryDate": "2026-12-08",
+    "notes": "SYNTHETIC DEMO",
+    "lines": [
+      {
+        "reference": "Aashirvaad Atta 5kg",
+        "quantity": 2,
+        "unit": "bag",
+        "evidence": "Aashirvaad Atta 5kg के 2 bag",
+        "sku": "ASH-5KG",
+        "name": "Aashirvaad Atta 5kg · bag",
+        "match": {
+          "accepted": true,
+          "similarity": 0.7793,
+          "margin": 0.3328,
+          "method": "SIE multilingual embeddings + explicit catalogue evidence",
+          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "candidates": [
+            {
+              "sku": "ASH-5KG",
+              "name": "Aashirvaad Atta 5kg · bag",
+              "similarity": 0.7793
+            },
+            {
+              "sku": "TAT-1KG",
+              "name": "Tata Salt 1kg · packet",
+              "similarity": 0.4465
+            },
+            {
+              "sku": "SUR-1KG",
+              "name": "Surf Excel Easy Wash 1kg · packet",
+              "similarity": 0.4107
+            }
+          ]
+        },
+        "requestedQuantity": 2,
+        "fulfilledQuantity": 2,
+        "backorderQuantity": 0,
+        "unitPricePaise": 24500,
+        "lineTotalPaise": 49000
+      },
+      {
+        "reference": "Tata Salt 1kg",
+        "quantity": 10,
+        "unit": "packet",
+        "evidence": "Tata Salt 1kg के 10 packet",
+        "sku": "TAT-1KG",
+        "name": "Tata Salt 1kg · packet",
+        "match": {
+          "accepted": true,
+          "similarity": 0.7943,
+          "margin": 0.2354,
+          "method": "SIE multilingual embeddings + explicit catalogue evidence",
+          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "candidates": [
+            {
+              "sku": "TAT-1KG",
+              "name": "Tata Salt 1kg · packet",
+              "similarity": 0.7943
+            },
+            {
+              "sku": "SUR-1KG",
+              "name": "Surf Excel Easy Wash 1kg · packet",
+              "similarity": 0.5589
+            },
+            {
+              "sku": "ASH-5KG",
+              "name": "Aashirvaad Atta 5kg · bag",
+              "similarity": 0.5195
+            }
+          ]
+        },
+        "requestedQuantity": 10,
+        "fulfilledQuantity": 10,
+        "backorderQuantity": 0,
+        "unitPricePaise": 2800,
+        "lineTotalPaise": 28000
+      }
+    ],
+    "status": "held",
+    "totalPaise": 77000,
+    "reasons": [
+      {
+        "rule": "OVERDUE",
+        "severity": "block",
+        "detail": "Last invoice is 24 days overdue; the policy limit is 14 days."
+      },
+      {
+        "rule": "CREDIT_LIMIT",
+        "severity": "block",
+        "detail": "Outstanding plus this draft exceeds the credit limit by ₹620.00."
+      }
+    ],
+    "partial": false,
+    "customerSnapshot": {
+      "id": "C003",
+      "name": "Gupta General Store",
+      "city": "Delhi",
+      "language": "hi",
+      "creditLimitPaise": 300000,
+      "outstandingPaise": 285000,
+      "overdueDays": 24,
+      "history": "Last invoice unpaid for 24 days. Credit blocked when overdue more than 14 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "hi",
+        "text": "आपका ऑर्डर अभी रोका गया है। पिछले बिल का भुगतान 14 दिन से अधिक समय से बकाया है। इस ऑर्डर से क्रेडिट सीमा पार हो जाएगी। कृपया दुकान के प्रतिनिधि से बात करें। ऑर्डर दर्ज नहीं हुआ है।",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T06:52:38.496Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "read image",
+        "model": "zai-org/GLM-OCR",
+        "ms": 679,
+        "ok": true,
+        "usage": {
+          "input_tokens": 1182,
+          "images": 1,
+          "credits_charged": 25,
+          "credits_charged_decimal": "25.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 6702,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 457,
+          "completion_tokens": 103,
+          "total_tokens": 560,
+          "prompt_tokens_details": {
+            "cached_tokens": 320
+          },
+          "credits_charged": 30,
+          "credits_charged_decimal": "30.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 1329,
+        "ok": true,
+        "usage": {
+          "input_tokens": 235,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 357,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 13,
+          "total_tokens": 580,
+          "prompt_tokens_details": {
+            "cached_tokens": 566
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 9067
+  }
+}

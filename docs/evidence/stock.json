@@ -1,0 +1,177 @@
+{
+  "id": "stock",
+  "passed": true,
+  "checks": {
+    "status": true,
+    "language": true,
+    "guard": true,
+    "format": true,
+    "partial": true
+  },
+  "status": "awaiting_approval",
+  "ms": 6112,
+  "order": {
+    "id": "d08cb057-3d80-42fb-b79c-a74f3dd3e52b",
+    "createdAt": "2026-12-08T06:52:44.247Z",
+    "updatedAt": "2026-12-08T06:52:44.247Z",
+    "parentId": null,
+    "customerId": "C002",
+    "customerName": "Patel Supermart",
+    "language": "en",
+    "format": "pdf",
+    "filename": "purchase-order.pdf",
+    "sourceText": "## Purchase order\n\nPO reference: PS-2026-1208\n\nCustomer: Patel Supermart (C002)\n\nRequested delivery: 2026-12-09\n\nSupplier: Nirmal Distributors\n\n| PRODUCT / PACK SIZE   |   QUANTITY | UNIT   |\n|-----------------------|------------|--------|\n| Aashirvaad Atta 5kg   |         12 | bags   |\n\nPlease propose partial fulfilment if stock is limited.\n\nAny remaining quantity should be listed as a backorder.",
+    "deliveryDate": "2026-12-09",
+    "notes": "",
+    "lines": [
+      {
+        "reference": "Aashirvaad Atta 5kg",
+        "quantity": 12,
+        "unit": "bags",
+        "evidence": "Aashirvaad Atta 5kg",
+        "sku": "ASH-5KG",
+        "name": "Aashirvaad Atta 5kg · bag",
+        "match": {
+          "accepted": true,
+          "similarity": 0.7793,
+          "margin": 0.3328,
+          "method": "SIE multilingual embeddings + explicit catalogue evidence",
+          "reason": "Documented catalogue alias matched; SIE similarity recorded.",
+          "candidates": [
+            {
+              "sku": "ASH-5KG",
+              "name": "Aashirvaad Atta 5kg · bag",
+              "similarity": 0.7793
+            },
+            {
+              "sku": "TAT-1KG",
+              "name": "Tata Salt 1kg · packet",
+              "similarity": 0.4465
+            },
+            {
+              "sku": "SUR-1KG",
+              "name": "Surf Excel Easy Wash 1kg · packet",
+              "similarity": 0.4107
+            }
+          ]
+        },
+        "requestedQuantity": 12,
+        "fulfilledQuantity": 8,
+        "backorderQuantity": 4,
+        "unitPricePaise": 24500,
+        "lineTotalPaise": 196000
+      }
+    ],
+    "status": "awaiting_approval",
+    "totalPaise": 196000,
+    "reasons": [
+      {
+        "rule": "STOCK",
+        "severity": "info",
+        "detail": "Aashirvaad Atta 5kg · bag: requested 12, available allocation 8, backorder 4."
+      },
+      {
+        "rule": "HUMAN_APPROVAL",
+        "severity": "approval",
+        "detail": "Draft only. A person must approve before stock or credit changes."
+      }
+    ],
+    "partial": true,
+    "customerSnapshot": {
+      "id": "C002",
+      "name": "Patel Supermart",
+      "city": "Ahmedabad",
+      "language": "en",
+      "creditLimitPaise": 1200000,
+      "outstandingPaise": 300000,
+      "overdueDays": 0,
+      "history": "32 previous orders; payment term 21 days."
+    },
+    "stateVersion": 0,
+    "currency": "INR",
+    "messages": [
+      {
+        "kind": "draft",
+        "language": "en",
+        "text": "Your order draft is ready: 8 × Aashirvaad Atta 5kg · bag. Total ₹1,960.00. Stock is limited; the remainder would be backordered. Human approval is required. No order has been placed yet.",
+        "guard": {
+          "passed": true,
+          "label": "Safe",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "raw": "Safety: Safe\nCategories: None\nRefusal: No"
+        },
+        "delivery": "simulated_outbox",
+        "at": "2026-12-08T06:52:44.611Z"
+      }
+    ],
+    "trace": [
+      {
+        "task": "read PDF",
+        "model": "docling",
+        "ms": 789,
+        "ok": true,
+        "usage": {
+          "credits_charged": 40,
+          "credits_charged_decimal": "40.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "structured order extraction",
+        "model": "Qwen/Qwen3.5-4B",
+        "ms": 3761,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 512,
+          "completion_tokens": 59,
+          "total_tokens": 571,
+          "prompt_tokens_details": {
+            "cached_tokens": 320
+          },
+          "credits_charged": 25,
+          "credits_charged_decimal": "25.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "catalogue matching",
+        "model": "BAAI/bge-m3",
+        "ms": 1197,
+        "ok": true,
+        "usage": {
+          "input_tokens": 229,
+          "credits_charged": 1,
+          "credits_charged_decimal": "1.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      },
+      {
+        "task": "outgoing message guard",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "ms": 363,
+        "ok": true,
+        "usage": {
+          "prompt_tokens": 458,
+          "completion_tokens": 13,
+          "total_tokens": 471,
+          "prompt_tokens_details": {
+            "cached_tokens": 457
+          },
+          "credits_charged": 2,
+          "credits_charged_decimal": "2.000000",
+          "rate_book_version": "2026-12-03-production-bootstrap-v70"
+        }
+      }
+    ],
+    "transactionId": null,
+    "proof": {
+      "sourceGrounded": true,
+      "quantityConserved": true,
+      "integerMoney": true,
+      "inventoryUnchanged": true,
+      "creditUnchanged": true,
+      "approvalRequired": true
+    },
+    "elapsedMs": 6110
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-08T06:53:11.016Z",
+  "requestedCases": [
+    "messy"
+  ],
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "clean",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "language": true,
+        "guard": true,
+        "format": true,
+        "quantities": true
+      },
+      "status": "awaiting_approval",
+      "ms": 8788
+    },
+    {
+      "id": "messy",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "language": true,
+        "guard": true,
+        "format": true,
+        "messyMatch": true
+      },
+      "status": "awaiting_approval",
+      "ms": 8648
+    },
+    {
+      "id": "unclear",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "language": true,
+        "guard": true,
+        "format": true,
+        "noGuess": true
+      },
+      "status": "needs_clarification",
+      "ms": 5631
+    },
+    {
+      "id": "credit",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "language": true,
+        "guard": true,
+        "format": true,
+        "creditHold": true,
+        "extractedProducts": true
+      },
+      "status": "held",
+      "ms": 9071
+    },
+    {
+      "id": "stock",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "language": true,
+        "guard": true,
+        "format": true,
+        "partial": true
+      },
+      "status": "awaiting_approval",
+      "ms": 6112
+    }
+  ]
+}
