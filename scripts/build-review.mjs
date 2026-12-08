@@ -35,16 +35,16 @@ const client = await readFile("review/app.js", "utf8");
 const html = originalHTML
   .replace(
     /<link\b[^>]*rel=["']stylesheet["'][^>]*>/g,
-    "<style>" + css + "</style>",
+    () => "<style>" + css + "</style>",
   )
   .replace('<script src="app.js" defer></script>', "")
-  .replace("</body>", "<script>" + client + "</script></body>");
+  .replace("</body>", () => "<script>" + client + "</script></body>");
 const embedded = JSON.stringify(data).replaceAll("<", "\\u003c");
 await writeFile(
   "site/index.html",
   html.replace(
     "</head>",
-    '<script type="application/json" id="evidence-data">' +
+    () => '<script type="application/json" id="evidence-data">' +
       embedded +
       "</script></head>",
   ),

@@ -41,3 +41,7 @@ Judges can inspect all source, fixtures, raw records, CI logs and the offline re
 ## Limitations
 
 Images use machine-rendered mixed Hindi/English text; handwriting is not benchmarked. OCR can garble names; unsupported matches must abstain. The small catalogue uses explicit identities and aliases and basic quantity syntax; complex discounts, units, order cancellations and production catalogue coverage are outside the demonstrated scope. A content-safety guard is not a business-correctness verifier. No live WhatsApp, ERP or payment integration is claimed.
+
+## Offline viewer packaging regression (v1.1.1)
+
+The v1.1.0 inline bundle did not start because JavaScript replacement-string processing changed `$$` into `$`, creating a duplicate declaration. The HTML builder now uses replacement callbacks, preserving source bytes. The bundle validator compares the embedded executable script to `review/app.js` and compiles it with Node's JavaScript parser. Browser checks on the packaged inline page verified all five case buttons, four main navigation tabs, detail tabs, 25 evaluation rows and six architecture steps. Direct `file://` browser automation remains unavailable; the packaged page was exercised over loopback HTTP using its embedded data and inline assets.
